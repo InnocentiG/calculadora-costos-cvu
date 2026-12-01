@@ -139,6 +139,15 @@ def _applicable_products(cost: dict[str, Any], product_name: str) -> bool:
     return selected.casefold() in {"todos", "todos los productos", "general", ""} or selected.casefold() == product_name.casefold()
 
 
+def _is_financial(cost: dict[str, Any]) -> bool:
+    """La clasificación explícita manda; si falta, se usa la función."""
+    classification = str(cost.get("classification") or "").strip().casefold()
+    if classification:
+        return classification in {"financiero", "financiación", "financiacion"}
+    function = str(cost.get("function") or "").strip().casefold()
+    return function in {"financiación", "financiacion", "finanzas"}
+
+
 def _cost_basis_amount(cost: dict[str, Any], *, basis_value: float) -> float:
     basis = str(cost.get("basis") or "Por unidad").strip().casefold()
     amount = _number(f"importe de {cost.get('name') or 'costo'}", cost.get("amount", 0), minimum=0)
@@ -246,9 +255,7 @@ def calculate_business_model(
                 units=units,
                 label=f"{cost_name} de {name}",
             )
-            classification = str(cost.get("classification") or "Operativo").strip().casefold()
-            function = str(cost.get("function") or "").strip().casefold()
-            is_financial = classification in {"financiero", "financiación", "financiacion"} or function in {"financiación", "financiacion", "finanzas"}
+            is_financial = _is_financial(cost)
             if is_financial:
                 financial_costs += line["economic_cost_total"]
                 line_type = "Financiero"
@@ -327,7 +334,7 @@ def calculate_business_model(
         )
         amount_economic = float(line["economic_cost"])
         fixed_by_function[function] = fixed_by_function.get(function, 0.0) + amount_economic
-        if function.casefold() in {"financiación", "financiacion", "finanzas"}:
+        if _is_financial(cost):
             fixed_financial += amount_economic
         else:
             fixed_operating += amount_economic
@@ -336,6 +343,7 @@ def calculate_business_model(
         fixed_details.append(
             {
                 "Concepto": name,
+                "Clasificación": "Financiero" if _is_financial(cost) else "Operativo",
                 "Función": function,
                 "Costo económico": amount_economic,
                 "Crédito fiscal IVA": float(line["vat_creditable"]),

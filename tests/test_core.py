@@ -187,6 +187,25 @@ class TestBusinessModel(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_business_model(products=[])
 
+    def test_fixed_classification_financial(self):
+        fixed = [{"name": "Intereses", "classification": "Financiero", "function": "Administración", "amount": 100.0}]
+        result = calculate_business_model(products=[self.product], fixed_costs=fixed)
+        self.assertAlmostEqual(result["fixed_financial_costs"], 100.0)
+        self.assertAlmostEqual(result["operating_profit"], 1000.0)
+        self.assertEqual(result["fixed_cost_breakdown"][0]["Clasificación"], "Financiero")
 
+    def test_fixed_classification_overrides_function(self):
+        fixed = [{"name": "Sueldo tesorería", "classification": "Operativo", "function": "Financiación", "amount": 100.0}]
+        result = calculate_business_model(products=[self.product], fixed_costs=fixed)
+        self.assertAlmostEqual(result["fixed_operating_costs"], 100.0)
+        self.assertAlmostEqual(result["operating_profit"], 900.0)
+
+    def test_variable_classification_overrides_function(self):
+        cost = {"name": "Gasto", "classification": "Operativo", "function": "Financiación", "amount": 10.0}
+        result = calculate_business_model(products=[self.product], variable_costs=[cost])
+        self.assertAlmostEqual(result["operating_variable_costs"], 100.0)
+        self.assertAlmostEqual(result["financial_variable_costs"], 0.0)
+
+        
 if __name__ == "__main__":
     unittest.main()

@@ -123,6 +123,7 @@ def fixed_costs_from_frame(
         costs.append(
             {
                 "name": name,
+                "classification": clean_text(row.get("Clasificación")),
                 "function": clean_text(row.get("Función"), "Otros"),
                 "amount": clean_number(row.get("Importe del período")),
                 "amount_includes_vat": clean_text(row.get("Importe incluye IVA"), "Sí") == "Sí",
@@ -437,10 +438,10 @@ st.divider()
 st.subheader("3. Costos fijos comunes de la empresa")
 st.caption(
     "Se cargan una sola vez para toda la empresa y deben corresponder al período seleccionado. "
-    "Los conceptos de financiación se separan del resultado operativo."
+    "Los conceptos clasificados como Financiero se separan del resultado operativo."
 )
 fixed_columns = [
-    "Concepto", "Función", "Importe del período", "Importe incluye IVA", "Alícuota IVA (%)",
+    "Concepto", "Clasificación", "Función", "Importe del período", "Importe incluye IVA", "Alícuota IVA (%)",
     "Comprobante", "Crédito fiscal IVA", "Deducible Ganancias",
 ]
 fixed_df = stable_data_editor(
@@ -451,6 +452,7 @@ fixed_df = stable_data_editor(
     hide_index=True,
     column_config={
         "Concepto": st.column_config.TextColumn("Concepto", required=False, help="Ej.: alquiler, sueldos, seguros, servicios, honorarios."),
+        "Clasificación": st.column_config.SelectboxColumn("Clasificación", options=["Operativo", "Financiero"], required=True, help="Financiero se resta después del resultado operativo."),
         "Función": st.column_config.SelectboxColumn("Función", options=["Producción", "Aprovisionamiento", "Comercialización", "Administración", "Financiación", "Otros"], required=True),
         "Importe del período": st.column_config.NumberColumn("Importe del período", min_value=0.0, format="%.15g"),
         "Importe incluye IVA": st.column_config.SelectboxColumn("Importe incluye IVA", options=["Sí", "No"], required=True),
