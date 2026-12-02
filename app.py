@@ -727,4 +727,4 @@ with st.expander("Análisis de sensibilidad: variación individual de ±10%"):
             )
     st.dataframe(pd.DataFrame(sensitivity_rows), hide_index=True, width="stretch")
 
-st.caption("Versión 0.2.3 · Modelo multiproducto · IVA estimado · Revisar clasificación y supuestos antes de utilizar datos reales.")
+st.caption("Versión 0.3.0 · Modelo multiproducto · IVA estimado · Revisar clasificación y supuestos antes de utilizar datos reales.")

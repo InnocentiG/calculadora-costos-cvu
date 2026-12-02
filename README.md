@@ -2,9 +2,11 @@
 
 Aplicación web desarrollada con Python y Streamlit para analizar costos, contribución marginal, punto de equilibrio, margen de seguridad, resultado operativo y resultado después de financiación.
 
-## Versión 0.2.3
+## Versión 0.3.0
 
 La aplicación utiliza un único modelo **multiproducto**. Para analizar un negocio de un solo producto, se carga una sola fila en la tabla de productos.
+
+Al abrirla, la aplicación muestra un **ejemplo precargado**: una fábrica de muebles que produce sillas ergonómicas y escritorios de oficina. Todos los datos son editables, y para analizar otro negocio basta con reemplazarlos.
 
 ### Funcionalidades
 
@@ -14,7 +16,7 @@ La aplicación utiliza un único modelo **multiproducto**. Para analizar un nego
 - Costos variables con conceptos editables y asignación a un producto o a todos.
 - Costos variables expresados por unidad o como porcentaje de las ventas netas.
 - Separación de costos variables operativos y financieros.
-- Costos fijos comunes a la empresa, agrupados por función.
+- Costos fijos comunes a la empresa, clasificados como operativos o financieros y agrupados por función.
 - Tratamiento de cada concepto: importe con/sin IVA, comprobante, crédito fiscal total/parcial/no computable y clasificación de deducibilidad en Ganancias. Los porcentajes adicionales solo aparecen cuando se selecciona «Parcial».
 - Cálculo del costo económico incorporando el IVA no computable.
 - Contribución marginal operativa, punto de equilibrio con mezcla de ventas prevista, margen de seguridad y utilidad operativa objetivo.
@@ -72,7 +74,7 @@ Streamlit abrirá la aplicación en el navegador local.
 Desde la carpeta raíz del proyecto:
 
 ```powershell
-python -m unittest discover -s tests -v
+python -m unittest tests.test_core -v
 ```
 
 ## Estructura
@@ -90,6 +92,8 @@ calculadora-costos/
 ├── .streamlit/
 │   └── config.toml
 ├── .gitignore
+├── README.md
+├── VERSION
 └── requirements.txt
 ```
 
@@ -116,3 +120,13 @@ Consultar `docs/modelo_de_calculo.md` para conocer las fórmulas, los supuestos 
 - Se conserva el modelo multiproducto y el tratamiento condicional de porcentajes parciales de IVA y Ganancias de la versión 0.2.2.
 
 **Prueba manual recomendada:** cargar dos productos y tres costos variables; agregar un tercer producto; comprobar que los tres costos variables permanezcan. Repetir editando el nombre de un producto y agregando/eliminando filas.
+
+
+### Ajustes de la versión 0.3.0
+
+- Los costos fijos tienen una columna «Clasificación» (Operativo/Financiero). La clasificación define si el costo se resta antes o después del resultado operativo; la función solo agrupa.
+- Se aplica la misma regla a los costos variables: un concepto clasificado como «Operativo» sigue siendo operativo aunque su función sea «Financiación».
+- Ejemplo precargado de una fábrica de muebles con dos productos, costos variables por producto y sobre ventas, y costos fijos mensuales.
+- Las tablas de carga muestran todas sus filas, sin barra de desplazamiento interna.
+- Tema visual oscuro.
+- Tres pruebas nuevas del motor (16 en total).

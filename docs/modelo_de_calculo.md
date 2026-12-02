@@ -1,4 +1,4 @@
-# Modelo de cálculo — versión 0.2.2
+# Modelo de cálculo — versión 0.3.0
 
 ## 1. Alcance
 
@@ -33,13 +33,19 @@ El IVA débito estimado por venta se calcula como la diferencia entre el importe
 Los conceptos son configurables y pueden:
 
 - Aplicarse a un producto específico o a todos los productos.
-- Ser operativos o financieros.
+- Ser operativos o financieros, según la columna «Clasificación». La función del concepto no cambia la clasificación; solo se usa cuando la clasificación está vacía.
 - Expresarse como importe por unidad o como porcentaje de las ventas netas.
 - Tener un tratamiento propio de IVA y una clasificación separada de deducibilidad en Ganancias.
 
 Para un costo expresado por unidad, el importe económico unitario se multiplica por las unidades previstas del producto.
 
 Para un costo expresado como porcentaje, el importe se calcula sobre las ventas netas de IVA del producto al que se asigna el concepto.
+
+Si un proveedor cobra un porcentaje sobre el importe total cobrado (por ejemplo, el arancel de una tarjeta o de un procesador de pagos, que se aplica sobre el precio con IVA) y solo una parte de las ventas se cobra por ese medio, el porcentaje equivalente sobre ventas netas es:
+
+`% sobre ventas netas = % del proveedor × (1 + alícuota de IVA de venta) × proporción de ventas cobradas por ese medio`
+
+Las retenciones y percepciones que practican los procesadores de pago (IVA, Ganancias, Ingresos Brutos) no son costos: son pagos a cuenta de esos impuestos.
 
 ### 3.1 Tratamiento del IVA en los costos
 
@@ -60,11 +66,13 @@ Para una deducibilidad parcial en Ganancias, el usuario informa qué proporción
 
 ## 4. Costos fijos
 
-Los costos fijos son comunes a la empresa en esta versión y corresponden al período elegido. Cada concepto puede clasificarse por función: producción, aprovisionamiento, comercialización, administración, financiación u otros.
+Los costos fijos son comunes a la empresa en esta versión y corresponden al período elegido. Cada concepto se clasifica como **operativo** o **financiero**, y además puede agruparse por función: producción, aprovisionamiento, comercialización, administración, financiación u otros.
 
 El costo económico de cada concepto se obtiene aplicando las mismas reglas de IVA que para los costos variables.
 
-Los costos fijos de financiación se muestran separadamente y se restan después del resultado operativo. Los restantes costos fijos se utilizan en el cálculo operativo.
+Los costos fijos clasificados como financieros se muestran separadamente y se restan después del resultado operativo. Los costos fijos operativos se utilizan en el resultado operativo y en el punto de equilibrio. Si un concepto no tiene clasificación, se considera financiero cuando su función es «Financiación».
+
+Los sueldos se cargan como costo laboral total del empleador (sueldo bruto, contribuciones patronales, ART y seguros, y SAC y vacaciones prorrateados), no como el importe neto que cobra el empleado.
 
 ## 5. Fórmulas del modelo multiproducto
 
@@ -134,3 +142,15 @@ La aplicación también suma los importes de gastos que el usuario clasificó co
 - No se determina la base imponible ni el impuesto a las Ganancias.
 - No se calcula costeo absorbente, valuación de inventarios, capacidad ociosa ni costos fijos escalonados.
 - No reemplaza un sistema contable, de facturación ni el asesoramiento profesional.
+
+## 8. Ejemplo precargado
+
+La aplicación abre con una fábrica de muebles ficticia que produce sillas ergonómicas y escritorios de oficina en un período mensual. Los importes se cargan netos de IVA, con su alícuota y crédito fiscal computable, como corresponde a un responsable inscripto.
+
+Supuestos principales:
+
+- La mano de obra directa se paga por pieza (a destajo) y por eso es un costo variable. Si los operarios cobraran un sueldo mensual, sería un costo fijo.
+- Ingresos Brutos y tasa municipal, comisión del vendedor, arancel de cobro con tarjeta y financiación de ventas en cuotas se expresan como porcentaje de las ventas netas.
+- La energía eléctrica tributa IVA al 27% y los intereses del préstamo bancario, al 10,5%; los intereses se clasifican como costo financiero.
+
+El ejemplo es ilustrativo: los importes no representan precios ni costos de mercado.
