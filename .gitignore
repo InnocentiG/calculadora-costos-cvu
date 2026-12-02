@@ -21,3 +21,6 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Instrucciones locales para el asistente (no se publican)
+CLAUDE.md
