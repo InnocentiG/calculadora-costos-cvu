@@ -16,6 +16,7 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Tests y cobertura
 .pytest_cache/

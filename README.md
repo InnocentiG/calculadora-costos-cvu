@@ -2,6 +2,10 @@
 
 Aplicación web desarrollada con Python y Streamlit para analizar costos, contribución marginal, punto de equilibrio, margen de seguridad, resultado operativo y resultado después de financiación.
 
+**👉 Probala online: [calculadora-costos.streamlit.app](https://calculadora-costos.streamlit.app/)**. No hace falta instalar nada: abre con un ejemplo cargado que se puede modificar.
+
+![Resultados del ejemplo precargado: indicadores, resultado por producto, punto de equilibrio y gráfico](docs/captura.png)
+
 ## Versión 0.3.0
 
 La aplicación utiliza un único modelo **multiproducto**. Para analizar un negocio de un solo producto, se carga una sola fila en la tabla de productos.
