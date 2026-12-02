@@ -413,10 +413,8 @@ variable_defaults = pd.DataFrame(
         ["Embalaje", "Escritorio de oficina", "Operativo", "Producción", "Por unidad", 4_000.0, "No", 21.0, "Con factura", "Total", "Total"],
         ["Ingresos Brutos y tasa municipal", "Todos", "Operativo", "Comercialización", "% ventas netas", 6.0, "No", 0.0, "Con factura", "No", "Total"],
         ["Comisión del vendedor", "Todos", "Operativo", "Comercialización", "% ventas netas", 2.0, "No", 0.0, "Con factura", "No", "Total"],
-        # Cobros: 50% tarjeta en 1 pago, 30% en 3 cuotas, 20% transferencia. El procesador cobra
-        # sobre lo cobrado (con IVA): % neto = % del procesador × 1,21 × parte de ventas por ese medio.
-        ["Arancel de cobro con tarjeta", "Todos", "Operativo", "Comercialización", "% ventas netas", 1.74, "No", 21.0, "Con factura", "Total", "Total"],
-        ["Financiación de ventas en cuotas", "Todos", "Financiero", "Financiación", "% ventas netas", 1.52, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Arancel de cobro con tarjeta", "Todos", "Operativo", "Comercialización", "% ventas netas", 1.8, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Financiación de ventas en cuotas", "Todos", "Financiero", "Financiación", "% ventas netas", 6.0, "No", 21.0, "Con factura", "Total", "Total"],
     ],
     columns=variable_columns,
 )
