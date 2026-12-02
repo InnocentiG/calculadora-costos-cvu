@@ -348,18 +348,28 @@ st.caption(
 )
 
 product_defaults = pd.DataFrame(
-    [{
-        "Producto": "Producto 1",
-        "Precio ingresado": 100_000.0,
-        "Precio incluye IVA": "Sí",
-        "IVA de venta (%)": 21.0,
-        "Unidades previstas": 100.0,
-    }]
+    [
+        {
+            "Producto": "Silla ergonómica",
+            "Precio ingresado": 82_979.0,
+            "Precio incluye IVA": "No",
+            "IVA de venta (%)": 21.0,
+            "Unidades previstas": 500.0,
+        },
+        {
+            "Producto": "Escritorio de oficina",
+            "Precio ingresado": 165_000.0,
+            "Precio incluye IVA": "No",
+            "IVA de venta (%)": 21.0,
+            "Unidades previstas": 150.0,
+        },
+    ]
 )
 products_df = stable_data_editor(
     "products",
     product_defaults,
     num_rows="dynamic",
+    height="content",
     width="stretch",
     hide_index=True,
     column_config={
@@ -390,13 +400,34 @@ variable_columns = [
     "Importe incluye IVA", "Alícuota IVA (%)", "Comprobante", "Crédito fiscal IVA",
     "Deducible Ganancias",
 ]
+# Ejemplo: fábrica de muebles. Importes netos de IVA, por unidad salvo indicación.
+# Orden: Concepto, Producto, Clasificación, Función, Base de cálculo, Importe,
+#        Importe incluye IVA, Alícuota IVA (%), Comprobante, Crédito fiscal IVA, Deducible Ganancias
+variable_defaults = pd.DataFrame(
+    [
+        ["Materiales directos", "Silla ergonómica", "Operativo", "Producción", "Por unidad", 32_000.0, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Mano de obra directa (a destajo)", "Silla ergonómica", "Operativo", "Producción", "Por unidad", 6_000.0, "No", 0.0, "Con factura", "No", "Total"],
+        ["Embalaje", "Silla ergonómica", "Operativo", "Producción", "Por unidad", 2_000.0, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Materiales directos", "Escritorio de oficina", "Operativo", "Producción", "Por unidad", 70_000.0, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Mano de obra directa (a destajo)", "Escritorio de oficina", "Operativo", "Producción", "Por unidad", 12_000.0, "No", 0.0, "Con factura", "No", "Total"],
+        ["Embalaje", "Escritorio de oficina", "Operativo", "Producción", "Por unidad", 4_000.0, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Ingresos Brutos y tasa municipal", "Todos", "Operativo", "Comercialización", "% ventas netas", 6.0, "No", 0.0, "Con factura", "No", "Total"],
+        ["Comisión del vendedor", "Todos", "Operativo", "Comercialización", "% ventas netas", 2.0, "No", 0.0, "Con factura", "No", "Total"],
+        # Cobros: 50% tarjeta en 1 pago, 30% en 3 cuotas, 20% transferencia. El procesador cobra
+        # sobre lo cobrado (con IVA): % neto = % del procesador × 1,21 × parte de ventas por ese medio.
+        ["Arancel de cobro con tarjeta", "Todos", "Operativo", "Comercialización", "% ventas netas", 1.74, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Financiación de ventas en cuotas", "Todos", "Financiero", "Financiación", "% ventas netas", 1.52, "No", 21.0, "Con factura", "Total", "Total"],
+    ],
+    columns=variable_columns,
+)
 variable_df = stable_data_editor(
     "variable_costs",
-    pd.DataFrame(columns=variable_columns),
+    variable_defaults,
     # Si cambian los productos, cambian las opciones del selector: el ayudante
     # consolida los costos cargados antes de reconstruir la tabla.
     config_signature=tuple(product_names),
     num_rows="dynamic",
+    height="content",
     width="stretch",
     hide_index=True,
     column_config={
@@ -444,10 +475,27 @@ fixed_columns = [
     "Concepto", "Clasificación", "Función", "Importe del período", "Importe incluye IVA", "Alícuota IVA (%)",
     "Comprobante", "Crédito fiscal IVA", "Deducible Ganancias",
 ]
+# Ejemplo: fábrica de muebles. Importes mensuales netos de IVA.
+# Orden: Concepto, Clasificación, Función, Importe del período, Importe incluye IVA,
+#        Alícuota IVA (%), Comprobante, Crédito fiscal IVA, Deducible Ganancias
+# Los sueldos se cargan como costo laboral total (bruto + contribuciones + ART + SAC y vacaciones).
+fixed_defaults = pd.DataFrame(
+    [
+        ["Alquiler de la fábrica", "Operativo", "Producción", 1_500_000.0, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Energía eléctrica industrial", "Operativo", "Producción", 600_000.0, "No", 27.0, "Con factura", "Total", "Total"],
+        ["Mantenimiento de máquinas", "Operativo", "Producción", 400_000.0, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Sueldos de planta y control de calidad", "Operativo", "Producción", 1_500_000.0, "No", 0.0, "Con factura", "No", "Total"],
+        ["Sueldos de administración y gerencia", "Operativo", "Administración", 2_000_000.0, "No", 0.0, "Con factura", "No", "Total"],
+        ["Software, seguros y estudio contable", "Operativo", "Administración", 1_000_000.0, "No", 21.0, "Con factura", "Total", "Total"],
+        ["Intereses préstamo de maquinaria", "Financiero", "Financiación", 500_000.0, "No", 10.5, "Con factura", "Total", "Total"],
+    ],
+    columns=fixed_columns,
+)
 fixed_df = stable_data_editor(
     "fixed_costs",
-    pd.DataFrame(columns=fixed_columns),
+    fixed_defaults,
     num_rows="dynamic",
+    height="content",
     width="stretch",
     hide_index=True,
     column_config={
