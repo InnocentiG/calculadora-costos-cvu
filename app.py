@@ -247,8 +247,8 @@ def make_break_even_chart(result: dict) -> go.Figure | None:
     sales = [x * result["sales_net"] for x in x_values]
     total_costs = [result["fixed_operating_costs"] + x * result["operating_variable_costs"] for x in x_values]
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=x_values, y=sales, mode="lines", name="Ventas netas"))
-    fig.add_trace(go.Scatter(x=x_values, y=total_costs, mode="lines", name="Costos operativos totales"))
+    fig.add_trace(go.Scatter(x=x_values, y=sales, mode="lines", name="Ventas netas", line=dict(color="#3CC3A0", width=3)))
+    fig.add_trace(go.Scatter(x=x_values, y=total_costs, mode="lines", name="Costos operativos totales", line=dict(color="#F5A524", width=3)))
     fig.add_vline(x=break_even_scale, line_dash="dash", annotation_text="Punto de equilibrio")
     fig.add_vline(x=1, line_dash="dot", annotation_text="Volumen previsto")
     fig.update_layout(
